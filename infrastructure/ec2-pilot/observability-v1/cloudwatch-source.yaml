@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: AWS CloudWatch (us-west-1)
+    uid: monitor-cw-usw1
+    type: cloudwatch
+    access: proxy
+    editable: false
+    jsonData:
+      authType: default
+      defaultRegion: us-west-1

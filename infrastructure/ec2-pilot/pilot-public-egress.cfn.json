@@ -1,0 +1,222 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Isolated Monitoring System pilot. No production integration.",
+  "Parameters": {
+    "VpcId": {
+      "Type": "AWS::EC2::VPC::Id"
+    },
+    "SubnetId": {
+      "Type": "AWS::EC2::Subnet::Id"
+    },
+    "InstanceType": {
+      "Type": "String",
+      "Default": "t3.small",
+      "AllowedValues": [
+        "t3.small"
+      ]
+    },
+    "AmiId": {
+      "Type": "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>",
+      "Default": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+    },
+    "GrafanaDigest": {
+      "Type": "String",
+      "AllowedPattern": "^sha256:[a-f0-9]{64}$",
+      "Description": "Reviewed linux/amd64-compatible digest for docker.io/grafana/grafana"
+    },
+    "EgressReview": {
+      "Type": "String",
+      "AllowedValues": [
+        "verified-public-ip-no-ingress-dns-and-required-egress"
+      ],
+      "Description": "Set only after documented network verification"
+    },
+    "HttpsEgressCidr": {
+      "Type": "String",
+      "Description": "IPv4 destination allowed for HTTPS egress. Public registry/CDN downloads typically require 0.0.0.0/0 via the verified NAT route.",
+      "AllowedPattern": "^([0-9]{1,3}\\.){3}[0-9]{1,3}/[0-9]{1,2}$"
+    }
+  },
+  "Resources": {
+    "PilotSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "Monitoring pilot: zero inbound; approved HTTPS egress",
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "SecurityGroupIngress": [],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": {
+              "Ref": "HttpsEgressCidr"
+            },
+            "Description": "Approved package, registry and SSM HTTPS egress"
+          }
+        ]
+      }
+    },
+    "PilotRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "ec2.amazonaws.com"
+                ]
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
+          }
+        ]
+      }
+    },
+    "PilotInstanceProfile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "PilotRole"
+          }
+        ]
+      }
+    },
+    "PilotInstance": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {
+          "Ref": "AmiId"
+        },
+        "InstanceType": {
+          "Ref": "InstanceType"
+        },
+        "IamInstanceProfile": {
+          "Ref": "PilotInstanceProfile"
+        },
+        "MetadataOptions": {
+          "HttpEndpoint": "enabled",
+          "HttpTokens": "required",
+          "HttpPutResponseHopLimit": 1
+        },
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": true,
+            "DeleteOnTermination": true,
+            "SubnetId": {
+              "Ref": "SubnetId"
+            },
+            "GroupSet": [
+              {
+                "Ref": "PilotSecurityGroup"
+              }
+            ]
+          }
+        ],
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "VolumeType": "gp3",
+              "VolumeSize": 20,
+              "Encrypted": true,
+              "DeleteOnTermination": false
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": {
+              "Fn::Sub": "${AWS::StackName}-grafana"
+            }
+          },
+          {
+            "Key": "Purpose",
+            "Value": "isolated-monitoring-pilot"
+          },
+          {
+            "Key": "NetworkPreflight",
+            "Value": {
+              "Ref": "EgressReview"
+            }
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Join": [
+              "\n",
+              [
+                "#!/bin/bash",
+                "set -euo pipefail",
+                "umask 077",
+                "dnf install -y docker openssl",
+                "systemctl enable --now amazon-ssm-agent",
+                "systemctl enable --now docker",
+                "install -d -m 0750 -o 472 -g 472 /srv/monitoring-pilot/grafana",
+                "install -d -m 0700 /etc/monitoring-pilot",
+                "if [ ! -s /etc/monitoring-pilot/admin-password ]; then",
+                "  openssl rand -hex 32 > /etc/monitoring-pilot/admin-password",
+                "fi",
+                "chown 472:472 /etc/monitoring-pilot/admin-password",
+                "chmod 0400 /etc/monitoring-pilot/admin-password",
+                {
+                  "Fn::Sub": "IMAGE='docker.io/grafana/grafana@${GrafanaDigest}'"
+                },
+                "docker pull \"$IMAGE\"",
+                "cat > /etc/systemd/system/monitoring-grafana.service <<EOF",
+                "[Unit]",
+                "Description=Isolated Monitoring System Grafana",
+                "Requires=docker.service",
+                "After=docker.service network-online.target",
+                "Wants=network-online.target",
+                "",
+                "[Service]",
+                "Restart=on-failure",
+                "RestartSec=10",
+                "TimeoutStopSec=45",
+                "ExecStartPre=-/usr/bin/docker rm -f monitoring-grafana",
+                "ExecStart=/usr/bin/docker run --name monitoring-grafana --pull=never --user 472:472 --cap-drop=ALL --security-opt=no-new-privileges --memory=1g --cpus=1.5 --pids-limit=256 --log-driver=local --log-opt max-size=5m --log-opt max-file=2 -p 127.0.0.1:3000:3000 -v /srv/monitoring-pilot/grafana:/var/lib/grafana -v /etc/monitoring-pilot/admin-password:/run/secrets/admin-password:ro -e GF_SECURITY_ADMIN_USER=pilot-admin -e GF_SECURITY_ADMIN_PASSWORD__FILE=/run/secrets/admin-password -e GF_USERS_ALLOW_SIGN_UP=false -e GF_AUTH_ANONYMOUS_ENABLED=false -e GF_ANALYTICS_REPORTING_ENABLED=false -e GF_ANALYTICS_CHECK_FOR_UPDATES=false -e GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES=false -e GF_UNIFIED_ALERTING_ENABLED=false $IMAGE",
+                "ExecStop=/usr/bin/docker stop -t 30 monitoring-grafana",
+                "StandardOutput=journal",
+                "StandardError=journal",
+                "",
+                "[Install]",
+                "WantedBy=multi-user.target",
+                "EOF",
+                "chmod 0644 /etc/systemd/system/monitoring-grafana.service",
+                "systemctl daemon-reload",
+                "systemctl enable --now monitoring-grafana.service"
+              ]
+            ]
+          }
+        },
+        "PropagateTagsToVolumeOnCreation": true,
+        "CreditSpecification": {
+          "CPUCredits": "standard"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "InstanceId": {
+      "Value": {
+        "Ref": "PilotInstance"
+      }
+    }
+  }
+}

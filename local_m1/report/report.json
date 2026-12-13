@@ -1,0 +1,913 @@
+{
+  "artifacts": [
+    {
+      "evidence": [
+        "discovery-initial.md"
+      ],
+      "record": {
+        "collection_time": "unknown",
+        "file": "discovery-initial.md",
+        "id": "E01",
+        "label": "supplied-observation",
+        "limitation": "Aggregate browser/document observations; no raw export.",
+        "observed_at": "unknown",
+        "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records.",
+        "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+        "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+        "subtype": "Historical task reference",
+        "timestamp_precision": "unknown",
+        "title": "Historic backlog reference",
+        "version": 1
+      },
+      "reference": "E01@1"
+    },
+    {
+      "evidence": [
+        "discovery-initial.md"
+      ],
+      "record": {
+        "collection_time": "unknown",
+        "file": "discovery-initial.md",
+        "id": "E02",
+        "label": "supplied-observation",
+        "limitation": "Aggregate browser/document observations; no raw export.",
+        "observed_at": "unknown",
+        "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records.",
+        "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+        "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+        "subtype": "Local tooling observation",
+        "timestamp_precision": "unknown",
+        "title": "Discovery environment",
+        "version": 1
+      },
+      "reference": "E02@1"
+    },
+    {
+      "evidence": [
+        "discovery-initial.md"
+      ],
+      "record": {
+        "collection_time": "2026-11-11",
+        "file": "discovery-initial.md",
+        "id": "E03",
+        "label": "supplied-observation",
+        "limitation": "Aggregate browser/document observations; no raw export.",
+        "observed_at": "2026-11-11",
+        "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records.",
+        "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+        "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+        "subtype": "Browser redirect",
+        "timestamp_precision": "day",
+        "title": "Initial login redirect",
+        "version": 1
+      },
+      "reference": "E03@1"
+    },
+    {
+      "evidence": [
+        "discovery-initial.md"
+      ],
+      "record": {
+        "collection_time": "2026-11-11T16:56:00Z",
+        "file": "discovery-initial.md",
+        "id": "E04",
+        "label": "supplied-observation",
+        "limitation": "Aggregate browser/document observations; no raw export.",
+        "observed_at": "2026-11-11T16:56:00Z",
+        "provenance": {
+          "access_sequence": "unknown",
+          "collection_method": "unknown",
+          "observer": "unknown"
+        },
+        "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records.",
+        "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+        "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+        "subtype": "Aggregate UI observation",
+        "timestamp_precision": "minute",
+        "title": "Monitor and host snapshot",
+        "version": 1
+      },
+      "reference": "E04@1"
+    },
+    {
+      "evidence": [
+        "discovery-expanded.md"
+      ],
+      "record": {
+        "collection_time": "2026-11-11T17:00:00Z",
+        "file": "discovery-expanded.md",
+        "id": "E05",
+        "label": "supplied-observation",
+        "limitation": "Aggregate browser/document observations; no raw export.",
+        "observed_at": "2026-11-11T17:00:00Z",
+        "provenance": {
+          "access_sequence": "Following owner sign-in",
+          "collection_method": "Authenticated Datadog US5 browser UI",
+          "observer": "Delegated Monitoring System discovery analyst"
+        },
+        "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records.",
+        "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+        "sha256": "e47990795301026778b69c52382ff028ff6bee3ccb6c36dd5350a5dd6eff5907",
+        "subtype": "Expanded aggregate UI observation",
+        "timestamp_precision": "minute",
+        "title": "Expanded authenticated inventory and provenance",
+        "version": 1
+      },
+      "reference": "E05@1"
+    }
+  ],
+  "as_of": "2026-11-11T17:00:00Z",
+  "as_of_note": "Injected evaluation time; never an evidence timestamp.",
+  "claims": {
+    "interpretation": [],
+    "observation": [
+      {
+        "id": "monitor-states",
+        "kind": "observation",
+        "references": [
+          "E04@1"
+        ],
+        "statement": "21 monitors: 15 OK, 2 Alert, 4 No Data, 0 Warn."
+      },
+      {
+        "id": "monitor-mutes",
+        "kind": "observation",
+        "references": [
+          "E04@1"
+        ],
+        "statement": "12 muted, 9 unmuted, all 21 without defined priority."
+      },
+      {
+        "id": "host-window",
+        "kind": "observation",
+        "references": [
+          "E04@1"
+        ],
+        "statement": "11 hosts in the 15-minute window. Total estate and coverage unknown."
+      },
+      {
+        "id": "agents",
+        "kind": "observation",
+        "references": [
+          "E05@1"
+        ],
+        "statement": "14 active agents and 2 cloud integrations were shown. Counts are not equivalent to the host window."
+      },
+      {
+        "id": "integrations",
+        "kind": "observation",
+        "references": [
+          "E05@1"
+        ],
+        "statement": "8 entries in installed integrations; Nginx, Redis and TLS indicated missing data."
+      },
+      {
+        "id": "metrics",
+        "kind": "observation",
+        "references": [
+          "E05@1"
+        ],
+        "statement": "12.5k available standard metrics and zero custom metrics in the displayed one-month view."
+      },
+      {
+        "id": "cost",
+        "kind": "observation",
+        "references": [
+          "E05@1"
+        ],
+        "statement": "Actual costs and log retention remain unknown."
+      }
+    ],
+    "proposal": []
+  },
+  "coverage": {
+    "covered": [],
+    "missing": [],
+    "status": "unknown",
+    "unexpected": []
+  },
+  "evidence": [
+    {
+      "bytes": 4177,
+      "name": "discovery-expanded.md",
+      "sha256": "e47990795301026778b69c52382ff028ff6bee3ccb6c36dd5350a5dd6eff5907"
+    },
+    {
+      "bytes": 2524,
+      "name": "discovery-initial.md",
+      "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755"
+    }
+  ],
+  "gaps": [
+    "The live-data gate is unmet; no M1 output establishes production coverage, costs, recovery, restoration or readiness.",
+    "E04's observer, collection method and access sequence relative to E03 are unknown; its UI description is not a raw export.",
+    "A later supplied text states an observer and method for the 16:56 UTC snapshot; it is displayed as preserved text and not reconciled with E04.",
+    "E03 and E04 are separate observations; neither invalidates the other.",
+    "The 11 hosts in a 15-minute window are not verified fleet coverage; there is no independent denominator.",
+    "Active-agent, cloud-integration and host counts use different entities and windows and must not be used to infer missing hosts.",
+    "Log volume, per-index retention, actual or projected charges, production trace count, instrumented-service coverage and end-to-end alert delivery are unverified.",
+    "The absence of Datadog tooling or environment-variable names in the discovery session does not prove missing instrumentation.",
+    "Present repository state and sensitive-evidence access controls are unverified.",
+    "This viewer displays recorded T0-T8 results; it does not execute them."
+  ],
+  "gate": {
+    "status": "unmet",
+    "unverified": [
+      "organization identity",
+      "accountable owner",
+      "expected inventory",
+      "workload boundaries",
+      "reporting sources",
+      "tag policy",
+      "collection settings",
+      "ingestion overlap",
+      "usage, pricing and retention",
+      "routing and recovery semantics",
+      "cutover definition"
+    ]
+  },
+  "labels": [
+    "supplied-observation"
+  ],
+  "proof_limits": [
+    "SHA-256 establishes integrity relative to intake bytes, not authenticity or fidelity to the original Datadog source.",
+    "Monitor states and definitions do not prove notification delivery.",
+    "\"$50\" in a monitor name establishes neither spend nor enforcement.",
+    "Offline simulations do not establish production coverage, costs, recovery, restoration or readiness.",
+    "Scanning and a failed connection probe provide bounded assurance, not proof against arbitrary secrets or every possible network path."
+  ],
+  "proposals": [
+    "Later live-data gate: inventory, monitor state/routing, collection and retention observed within the 24 hours preceding as_of.",
+    "Later live-data gate: usage/cost over seven complete UTC days ending no more than 48 hours before as_of, with pricing effective for that period.",
+    "Later live-data gate: expected inventory independently verified within 24 hours of observed inventory.",
+    "The three-working-day local timebox is a proposal, not an estimate or commitment.",
+    "No production changes, onboarding, active production tests or cutover."
+  ],
+  "tests": [
+    {
+      "boundary": {
+        "active": true,
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)"
+        ],
+        "descendant": {
+          "probes": {
+            "resolver_unix_socket": {
+              "connected": false,
+              "destination": "/var/run/mDNSResponder",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            },
+            "tcp_loopback": {
+              "connected": false,
+              "destination": "127.0.0.1:<control-port>",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            },
+            "udp_dns_port": {
+              "connected": false,
+              "destination": "192.0.2.1:53",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            }
+          },
+          "sandbox_check": 1
+        },
+        "loopback_control_outside_boundary": "connected (performed by launcher)",
+        "mechanism": "macOS sandbox-exec (Seatbelt), inherited by descendants",
+        "process": {
+          "probes": {
+            "resolver_unix_socket": {
+              "connected": false,
+              "destination": "/var/run/mDNSResponder",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            },
+            "tcp_loopback": {
+              "connected": false,
+              "destination": "127.0.0.1:<control-port>",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            },
+            "udp_dns_port": {
+              "connected": false,
+              "destination": "192.0.2.1:53",
+              "errno": "EPERM",
+              "error": "PermissionError: [Errno 1] Operation not permitted"
+            }
+          },
+          "sandbox_check": 1
+        }
+      },
+      "environment_names": [],
+      "id": "T0",
+      "limitations": [
+        "The failed probe alone is not evidence of blocking; see boundary.",
+        "Scanning and probes give bounded assurance, not proof against arbitrary secrets or every possible network path.",
+        "Absent environment-variable names do not prove missing instrumentation."
+      ],
+      "negative_cases": [
+        {
+          "case": "temporary generated fake-token fixture (synthetic)",
+          "diagnostic": "{\"category\": \"secret\", \"line\": 1, \"path\": \"fixture.env\", \"rule\": \"datadog-key-assignment\"}",
+          "exit_code": 1,
+          "expected": "scan exits non-zero naming datadog-key-assignment",
+          "passed": true
+        }
+      ],
+      "probe": {
+        "connected": false,
+        "destination": "192.0.2.1:9",
+        "errno": "EPERM",
+        "error": "PermissionError: [Errno 1] Operation not permitted",
+        "expected": "connection fails",
+        "payload": "none",
+        "timeout_seconds": 2.0
+      },
+      "scan": {
+        "exit_code": 0,
+        "files_scanned": 13,
+        "findings": []
+      },
+      "status": "pass"
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_dangling_and_malformed_references_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_e04_provenance_must_remain_unknown",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_fixture_counts_are_internally_consistent",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_hashes_recompute_independently",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_malformed_claims_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_malformed_register_is_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_manifest_detects_tampered_missing_and_unlisted_evidence",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_observation_needs_reference_or_unknown_status",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_references_round_trip_and_reject_malformed",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_reserved_labels_are_absent_and_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_seeded_raw_event_and_customer_fields_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_snapshot_requires_e04_and_evidence_for_every_artifact",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_unknown_timestamps_display_as_unknown",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_valid_snapshot_has_no_findings",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_dangling_reference",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_e04_provenance",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_malformed_input_with_exit_2",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_reserved_labels",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_seeded_customer_field",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_tampered_evidence",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_rejects_unlisted_evidence",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T1",
+      "manifest_recomputation": [
+        {
+          "actual": "e47990795301026778b69c52382ff028ff6bee3ccb6c36dd5350a5dd6eff5907",
+          "expected": "e47990795301026778b69c52382ff028ff6bee3ccb6c36dd5350a5dd6eff5907",
+          "match": true,
+          "name": "discovery-expanded.md"
+        },
+        {
+          "actual": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+          "expected": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+          "match": true,
+          "name": "discovery-initial.md"
+        }
+      ],
+      "status": "pass",
+      "suite": "test_m1.T1EvidenceTests",
+      "tests_run": 21
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_fixture_yields_two_additions_one_removal_one_change",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_identical_and_reordered_snapshots_yield_no_differences",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_known_denominator_reports_coverage",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_malformed_input_fails",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_missing_expected_inventory_yields_unknown_coverage",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T2",
+      "status": "pass",
+      "suite": "test_m1.T2InventoryTests",
+      "tests_run": 5
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_compliant_fixture_has_zero_findings",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_each_violation_alone_exits_non_zero",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_malformed_resources_fail",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_missing_and_invalid_env_yield_one_finding_each",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_synthetic_policy_requires_production_or_staging",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T3",
+      "status": "pass",
+      "suite": "test_m1.T3TagTests",
+      "tests_run": 5
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_first_match_keeps_seven_and_drops_three",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_list_valued_match_and_all_fields_required",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_malformed_rules_and_events_fail",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_rule_two_alone_matches_ids_two_and_three",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_sampling_boundaries",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_sampling_keeps_values_below_rate",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_sampling_rejects_out_of_range_input",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_unmatched_events_remain_kept",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T4",
+      "status": "pass",
+      "suite": "test_m1.T4LogTests",
+      "tests_run": 8
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_invalid_decimals_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_missing_price_or_volume_is_unknown",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_non_string_operands_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_record_identifies_synthetic_unit_and_assumptions",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_rounds_half_up_to_cents",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_specified_products",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_zero_volume_with_known_price_is_zero",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T5",
+      "status": "pass",
+      "suite": "test_m1.T5CostTests",
+      "tests_run": 7
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_equal_or_inverted_thresholds_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_hysteresis_sequences",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_initial_null_then_deadband_returns_ok",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_initial_state_is_ok",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_non_numeric_values_are_rejected",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_null_displays_no_data_and_retains_state",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_routes_are_placeholders_and_nothing_is_delivered",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_state_names",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_threshold_equality_retains_last_state",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T6",
+      "status": "pass",
+      "suite": "test_m1.T6MonitorTests",
+      "tests_run": 9
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_conforming_plan_has_no_findings",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_every_phase_needs_entry_exit_and_approver",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_every_rollback_step_needs_dependency_and_verification_status",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_no_restoration_is_verified_without_evidence",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_no_rollout_executes",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_non_restorable_effects_must_be_listed",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_tabletop_needs_attendees_and_time",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T7",
+      "limitations": [
+        "Structural checks over a synthetic plan only; the real draft and the actual tabletop record are not validated here."
+      ],
+      "status": "pass",
+      "suite": "test_m1.T7PlanTests",
+      "tests_run": 7
+    },
+    {
+      "cases": [
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_as_of_is_required_and_validated",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_html_displays_coverage_unknown_and_unmet_gate",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_html_displays_e04_counts_time_and_host_window",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_html_displays_evidence_excerpts_links_and_hashes",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_html_displays_limitations_and_unknowns",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_html_is_self_contained",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_injected_time_never_changes_evidence_timestamps",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_labels_and_not_raw_export_banner",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_modules_import_no_clock_or_network",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_one_command_exits_zero_and_writes_html_and_json",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_recorded_and_missing_test_results_are_displayed",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_report_json_matches_build_report",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_rerun_in_place_is_byte_identical",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_two_runs_are_byte_identical",
+          "status": "pass"
+        },
+        {
+          "diagnostic": "OK",
+          "exit_code": 0,
+          "name": "test_viewer_without_results_file_reports_all_tests_not_recorded",
+          "status": "pass"
+        }
+      ],
+      "diagnostic": "OK",
+      "exit_code": 0,
+      "id": "T8",
+      "limitations": [
+        "Suite result only; the cross-run hash comparison of this execution is recorded in verification.json."
+      ],
+      "status": "pass",
+      "suite": "test_m1.T8ViewerTests",
+      "tests_run": 15
+    }
+  ],
+  "unknowns": [
+    "E01@1.collection_time",
+    "E01@1.observed_at",
+    "E01@1.timestamp_precision",
+    "E02@1.collection_time",
+    "E02@1.observed_at",
+    "E02@1.timestamp_precision",
+    "E04@1.provenance.access_sequence",
+    "E04@1.provenance.collection_method",
+    "E04@1.provenance.observer"
+  ],
+  "validation": {
+    "findings": []
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "monitor-states",
+    "kind": "observation",
+    "statement": "21 monitors: 15 OK, 2 Alert, 4 No Data, 0 Warn.",
+    "references": [
+      "E04@1"
+    ]
+  },
+  {
+    "id": "monitor-mutes",
+    "kind": "observation",
+    "statement": "12 muted, 9 unmuted, all 21 without defined priority.",
+    "references": [
+      "E04@1"
+    ]
+  },
+  {
+    "id": "host-window",
+    "kind": "observation",
+    "statement": "11 hosts in the 15-minute window. Total estate and coverage unknown.",
+    "references": [
+      "E04@1"
+    ]
+  },
+  {
+    "id": "agents",
+    "kind": "observation",
+    "statement": "14 active agents and 2 cloud integrations were shown. Counts are not equivalent to the host window.",
+    "references": [
+      "E05@1"
+    ]
+  },
+  {
+    "id": "integrations",
+    "kind": "observation",
+    "statement": "8 entries in installed integrations; Nginx, Redis and TLS indicated missing data.",
+    "references": [
+      "E05@1"
+    ]
+  },
+  {
+    "id": "metrics",
+    "kind": "observation",
+    "statement": "12.5k available standard metrics and zero custom metrics in the displayed one-month view.",
+    "references": [
+      "E05@1"
+    ]
+  },
+  {
+    "id": "cost",
+    "kind": "observation",
+    "statement": "Actual costs and log retention remain unknown.",
+    "references": [
+      "E05@1"
+    ]
+  }
+]

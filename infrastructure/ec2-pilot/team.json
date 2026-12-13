@@ -1,0 +1,11 @@
+{
+  "project": "9c13345c-62fd-4a91-8f7a-e74f59a019f0",
+  "milestone": "Standalone EC2 and separate Grafana pilot",
+  "roles": [
+    {"id":"coordinator","name":"Monitoring Coordinator","responsibility":"Route work, maintain decision and verification receipts, report blockers."},
+    {"id":"architect","name":"Monitoring Architect","model":"gpt-6-astra","responsibility":"Own the pilot boundary, network and identity design, staffing and acceptance gates."},
+    {"id":"lead","name":"Technical Lead","model":"claude-fable-5-2","responsibility":"Independently review implementation readiness and operating risk."},
+    {"id":"platform","name":"Platform Engineer","model":"gpt-6.1-sol","responsibility":"Author scoped CloudFormation and repair reproducible template or bootstrap defects."},
+    {"id":"devops","name":"DevOps Engineer","model":"gpt-6-astra","responsibility":"Prepare account and network preflight, scoped change set, SSM health validation and cleanup."}
+  ]
+}

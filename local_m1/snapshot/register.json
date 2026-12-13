@@ -1,0 +1,87 @@
+[
+  {
+    "id": "E01",
+    "version": 1,
+    "title": "Historic backlog reference",
+    "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+    "file": "discovery-initial.md",
+    "observed_at": "unknown",
+    "label": "supplied-observation",
+    "limitation": "Aggregate browser/document observations; no raw export.",
+    "subtype": "Historical task reference",
+    "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+    "collection_time": "unknown",
+    "timestamp_precision": "unknown",
+    "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records."
+  },
+  {
+    "id": "E02",
+    "version": 1,
+    "title": "Discovery environment",
+    "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+    "file": "discovery-initial.md",
+    "observed_at": "unknown",
+    "label": "supplied-observation",
+    "limitation": "Aggregate browser/document observations; no raw export.",
+    "subtype": "Local tooling observation",
+    "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+    "collection_time": "unknown",
+    "timestamp_precision": "unknown",
+    "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records."
+  },
+  {
+    "id": "E03",
+    "version": 1,
+    "title": "Initial login redirect",
+    "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+    "file": "discovery-initial.md",
+    "observed_at": "2026-11-11",
+    "label": "supplied-observation",
+    "limitation": "Aggregate browser/document observations; no raw export.",
+    "subtype": "Browser redirect",
+    "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+    "collection_time": "2026-11-11",
+    "timestamp_precision": "day",
+    "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records."
+  },
+  {
+    "id": "E04",
+    "version": 1,
+    "title": "Monitor and host snapshot",
+    "sha256": "33d314140ce8c0952d391b9e030ad7007d6cb9d0091356ec53d6305aec3b6755",
+    "file": "discovery-initial.md",
+    "observed_at": "2026-11-11T16:56:00Z",
+    "label": "supplied-observation",
+    "limitation": "Aggregate browser/document observations; no raw export.",
+    "provenance": {
+      "observer": "unknown",
+      "collection_method": "unknown",
+      "access_sequence": "unknown"
+    },
+    "subtype": "Aggregate UI observation",
+    "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+    "collection_time": "2026-11-11T16:56:00Z",
+    "timestamp_precision": "minute",
+    "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records."
+  },
+  {
+    "id": "E05",
+    "version": 1,
+    "title": "Expanded authenticated inventory and provenance",
+    "sha256": "e47990795301026778b69c52382ff028ff6bee3ccb6c36dd5350a5dd6eff5907",
+    "file": "discovery-expanded.md",
+    "observed_at": "2026-11-11T17:00:00Z",
+    "label": "supplied-observation",
+    "limitation": "Aggregate browser/document observations; no raw export.",
+    "provenance": {
+      "observer": "Delegated Monitoring System discovery analyst",
+      "collection_method": "Authenticated Datadog US5 browser UI",
+      "access_sequence": "Following owner sign-in"
+    },
+    "subtype": "Expanded aggregate UI observation",
+    "scope": "Monitoring System discovery; US5 only for Datadog browser observations",
+    "collection_time": "2026-11-11T17:00:00Z",
+    "timestamp_precision": "minute",
+    "sanitization": "Project coordinator checked aggregate material. No raw events, credentials, or customer-level records."
+  }
+]

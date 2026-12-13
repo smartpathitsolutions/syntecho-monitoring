@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "observation": "2026-11-12T08:17:59Z",
+  "account": "621766908138",
+  "regions": {
+    "ap-northeast-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ap-northeast-2": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ap-northeast-3": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ap-south-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ap-southeast-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ap-southeast-2": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "ca-central-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "eu-central-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "eu-north-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "eu-west-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "eu-west-2": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "eu-west-3": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "sa-east-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "us-east-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "us-east-2": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    },
+    "us-west-1": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": [
+        {
+          "name": "/aws/ecs/containerinsights/garage-cluster/performance",
+          "bytes": 0,
+          "retention_days": 1,
+          "last_event_ms": 1770747180000,
+          "last_event": "2026-02-10T18:13:00+00:00"
+        },
+        {
+          "name": "dms-serverless-replication-migrade-garage",
+          "bytes": 1729,
+          "retention_days": null,
+          "last_event_ms": 1770675143008,
+          "last_event": "2026-02-09T22:12:23.008000+00:00"
+        }
+      ]
+    },
+    "us-west-2": {
+      "amp_workspaces": [],
+      "cloudwatch_log_groups": []
+    }
+  },
+  "pilot_role": "isolated-monitoring-pilot-PilotRole-k7Hzvx9Kav2w",
+  "attached_policies": [
+    "AmazonSSMManagedInstanceCore"
+  ],
+  "inline_policies": [],
+  "verified_signal": {
+    "namespace": "AWS/EC2",
+    "metric": "CPUUtilization",
+    "statistics": "Average",
+    "period_seconds": 300,
+    "verified_instances": 9,
+    "samples_each": 6,
+    "last_datapoint": "2026-11-12T08:13:00Z",
+    "domain": "account EC2 infrastructure; Datadog host equivalence unverified"
+  },
+  "absent_metrics_in_pilot_region": [
+    "AWS/ECS",
+    "ECS/ContainerInsights",
+    "AWS/Lambda"
+  ],
+  "source_gaps": [
+    "No active application logs or managed Prometheus workspace found in this account.",
+    "Datadog-compatible alert evaluation and test receiver unverified.",
+    "Instance role currently lacks metrics read permissions."
+  ]
+}

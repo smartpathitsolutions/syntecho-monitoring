@@ -1,0 +1,49 @@
+{
+  "observed": "2026-11-12T08:20:16Z",
+  "instance": "i-0f18172a113d2a392",
+  "command": "95a789f3-4907-40d5-807a-004537a6cf59",
+  "status": "Success",
+  "data_source_uid": "monitor-cw-usw1",
+  "dashboard_uid": "monitor-pilot-compute",
+  "source_create": 200,
+  "dashboard_create": 200,
+  "readback": [
+    200,
+    200
+  ],
+  "source_health": 400,
+  "alert_rules_provisioned": 0,
+  "query": {
+    "namespace": "AWS/EC2",
+    "name": "CPUUtilization",
+    "period": 300,
+    "statistic": "Average"
+  },
+  "verification_limit": "The pilot EC2 metric is verified independently of Datadog dashboard or notification parity.",
+  "live_metric": {
+    "approval": "call_4f3ae58b02a445b5933e4b3c38fbd059",
+    "ssm_command": "f88d7288-8c27-4186-8ef0-321d4059978a",
+    "role_policy": "MonitoringPilotRegionalMetrics",
+    "metadata_options": [
+      "applied",
+      "required",
+      2
+    ],
+    "http": 200,
+    "samples": 12,
+    "first": [
+      "2026-11-12T07:21:00Z",
+      1.2852
+    ],
+    "last": [
+      "2026-11-12T08:16:00Z",
+      1.6718
+    ]
+  },
+  "combined_health": {
+    "ssm_command": "b7ea530c-acab-4dc7-8c09-f6d7ab311d91",
+    "status": 400,
+    "metrics": "Success",
+    "logs": "DescribeLogGroups access denied; not in metrics-only grant."
+  }
+}
